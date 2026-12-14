@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 0.4.5.1-backpatch-00001
+baseline: v0.4.5+backpatch.baseline
+fixes:
+  - cve: CVE-2024-22258
+    upstream_fix_url: https://github.com/spring-projects/spring-authorization-server/commit/a7035d22bd2de6c24e7125623d38fb83d8f659a9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22258
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-authorization-server/commit/13d9349
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-oauth2-authorization-server
+    note: New in this release; ported onto 0.4.5; fixed at 0.4.5.1-backpatch-00001 (backpatch-spring-authorization-server@13d9349).
+tests:
+  commit: 13d93490b484c78f8988932c43ba9b6b1cd9dca4
+  command: ./gradlew --no-daemon "-PexcludeProjects=samples/**,docs/**" -I init-backpatch.gradle --continue :spring-security-oauth2-authorization-server:test (the tag's Gradle 7.3 wrapper on Zulu 8; the report decides)
+  runtime: OpenJDK 1.8.0_382 (Zulu), Gradle 7.3 wrapper of the repository
+  report: spring-security-oauth2-authorization-server-0.4.5.1-backpatch-00001-tests.zip
+  report_sha256: 07fe8a483c82a563b1101b27212f5d02317347b587daf3864e3552a5c1089a65
+  result: pass
+  note: 832 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8u382 (Central's 0.4.5 jar names JDK 1.8.0_392, class version 52).
